@@ -11,7 +11,7 @@ Claude (and checked for spoilers); without it, a set of hand-written templates i
 ## Secrets (repo Settings > Secrets and variables > Actions)
 | Name | What |
 |---|---|
-| `YT_CLIENT_ID` | Google Cloud OAuth client ID (YouTube Data API v3 enabled) |
+| `YT_CLIENT_ID` | optional, defaults to the client in project red-thread-comments |
 | `YT_CLIENT_SECRET` | that client's secret |
 | `YT_REFRESH_TOKEN` | refresh token for the Red Thread channel, scope `https://www.googleapis.com/auth/youtube.force-ssl` |
 | `ANTHROPIC_API_KEY` | optional |

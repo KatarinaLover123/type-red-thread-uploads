@@ -51,9 +51,12 @@ def http(method, url, data=None, headers=None, form=False):
         raise RuntimeError(f"{method} {url.split('?')[0]} -> {e.code}: {e.read()[:500].decode(errors='replace')}")
 
 
+CLIENT_ID = os.environ.get("YT_CLIENT_ID") or "939673187467-8l1nii0fg9q429p2ig2ljvgppdqmool3.apps.googleusercontent.com"
+
+
 def access_token():
     r = http("POST", "https://oauth2.googleapis.com/token", {
-        "client_id": os.environ["YT_CLIENT_ID"],
+        "client_id": CLIENT_ID,
         "client_secret": os.environ["YT_CLIENT_SECRET"],
         "refresh_token": os.environ["YT_REFRESH_TOKEN"],
         "grant_type": "refresh_token",
