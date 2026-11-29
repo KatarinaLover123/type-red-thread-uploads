@@ -72,6 +72,9 @@ SPAM = re.compile(r"\b(sub ?4 ?sub|check (out )?my (channel|page)|promo|crypto|b
                   r"investment|giveaway|onlyfans|earn \$|dm me|follow me)\b", re.I)
 ABUSE = re.compile(r"\b(fuck|f\*ck|shit|bitch|cunt|nigg|fag|retard|kys|kill yourself|whore|slut|"
                    r"dick|pussy|idiot|stupid channel|trash channel)\b", re.I)
+# criticism and hate: no reply, a cheerful answer reads as a bot and starts fights
+NEGATIVE = re.compile(r"\b(slop|ai[- ]generated|made with (ai|claude|chatgpt)|fake|boring|cringe|clickbait|"
+                      r"misinformation|wrong facts?|not true|terrible|awful|worst|garbage|trash|unsub|dislike)\b", re.I)
 
 
 def skip_reason(text, author_id):
@@ -83,6 +86,8 @@ def skip_reason(text, author_id):
         return "spam"
     if ABUSE.search(text):
         return "abuse"
+    if NEGATIVE.search(text):
+        return "negative"
     if not re.search(r"\w", text):
         letters = re.sub(r"\s", "", text)
         if len(letters) > 12:

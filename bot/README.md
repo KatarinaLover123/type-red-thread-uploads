@@ -5,7 +5,7 @@ It reads the newest comments on The Red Thread (channel UCscEyoBrdeYdEIj3eYDQgYw
 to every comment from the last 72 hours that the channel has not answered yet.
 
 Replies push the viewer to guess A, B or C, never say which letter is right, and skip links, spam,
-abuse and the channel's own comments. With an `ANTHROPIC_API_KEY` secret the replies are written by
+abuse, criticism and the channel's own comments. With an `ANTHROPIC_API_KEY` secret the replies are written by
 Claude (and checked for spoilers); without it, a set of hand-written templates is used.
 
 ## Secrets (repo Settings > Secrets and variables > Actions)
