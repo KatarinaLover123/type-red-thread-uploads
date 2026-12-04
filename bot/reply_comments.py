@@ -10,7 +10,7 @@ Env:
   CHANNEL_ID      default UCscEyoBrdeYdEIj3eYDQgYw (The Red Thread)
   DRY_RUN=1       print replies, post nothing
   MAX_REPLIES     per run, default 25
-  MAX_AGE_HOURS   ignore older comments, default 72
+  MAX_AGE_HOURS   ignore older comments, default 168 (7 days)
 
 Rules: never say which letter is right, push people to guess, short and
 human, skip spam, links, abuse and our own comments, reply once per thread.
@@ -28,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 CHANNEL_ID = os.environ.get("CHANNEL_ID", "UCscEyoBrdeYdEIj3eYDQgYw")
 DRY_RUN = os.environ.get("DRY_RUN", "") not in ("", "0", "false")
 MAX_REPLIES = int(os.environ.get("MAX_REPLIES", "25"))
-MAX_AGE = timedelta(hours=int(os.environ.get("MAX_AGE_HOURS", "72")))
+MAX_AGE = timedelta(hours=int(os.environ.get("MAX_AGE_HOURS", "168")))
 API = "https://www.googleapis.com/youtube/v3"
 
 
