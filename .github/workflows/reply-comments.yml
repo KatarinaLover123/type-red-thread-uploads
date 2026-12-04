@@ -1,26 +1,33 @@
 name: Reply to YouTube comments
 
+# GitHub runs cron jobs on quiet repos only about once a day, so one run stays
+# awake for ~5.5 hours, checks comments every 3 minutes, then starts the next run
+# itself. The cron below is only a backup that restarts the chain if it ever stops.
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes (GitHub may run it a few minutes late)
+    - cron: "17 */4 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Only print the replies, post nothing"
+        description: "Only print the replies, post nothing (one check, no loop)"
         type: boolean
-        default: true
+        default: false
 
 concurrency:
   group: reply-comments
   cancel-in-progress: false
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   reply:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - name: Reply to new comments
+      - name: Reply to new comments every 3 minutes
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -29,4 +36,15 @@ jobs:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
         run: |
           if [ -z "$YT_REFRESH_TOKEN" ]; then echo "YouTube secrets not set yet, skipping"; exit 0; fi
-          python3 bot/reply_comments.py
+          if [ -n "$DRY_RUN" ]; then python3 bot/reply_comments.py; exit 0; fi
+          end=$(( $(date +%s) + 330*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            echo "--- $(date -u +%H:%M) UTC"
+            python3 bot/reply_comments.py || echo "check failed, will retry"
+            sleep 180
+          done
+      - name: Start the next run
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run reply-comments.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f dry_run=false

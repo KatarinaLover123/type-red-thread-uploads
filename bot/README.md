@@ -1,6 +1,6 @@
 # Comment auto-reply
 
-`.github/workflows/reply-comments.yml` runs `bot/reply_comments.py` every 10 minutes.
+`.github/workflows/reply-comments.yml` runs `bot/reply_comments.py` every 3 minutes (one run loops for ~5.5 h, then starts the next).
 It reads the newest comments on The Red Thread (channel UCscEyoBrdeYdEIj3eYDQgYw), and replies once
 to every comment from the last 72 hours that the channel has not answered yet.
 
